@@ -18,7 +18,7 @@ const footerNav = [
     title: 'Riderpath',
     links: [
       { href: '/what-is',           label: 'Qué es' },
-      { href: '/benefits',          label: 'Beneficios' },
+      // { href: '/benefits',          label: 'Beneficios' },
       { href: '/community',         label: 'Comunidad' },
       { href: '/comunidad-rodadas', label: 'Rodadas' },
       { href: '/', label: 'Moda' },

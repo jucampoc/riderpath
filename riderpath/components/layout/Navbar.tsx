@@ -6,9 +6,9 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 const navLinks = [
-  { href: '/what-is',           label: 'Qué es' },
-  { href: '/benefits',          label: 'Beneficios' },
-  { href: '/community',         label: 'Comunidad' },
+  { href: '/what-is', label: 'Qué es' },
+  // { href: '/benefits', label: 'Beneficios' },
+  { href: '/community', label: 'Comunidad' },
   { href: '/comunidad-rodadas', label: 'Rodadas' },
 ]
 
