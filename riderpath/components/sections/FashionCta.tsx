@@ -81,7 +81,7 @@ export function FashionCta() {
             marginBottom: 'var(--space-5)',
           }}
         >
-          TU JERSEY TE ESTA ESPERANDO
+          ¡TU JERSEY TE ESTÁ ESPERANDO!
         </h2>
 
         <p
@@ -94,7 +94,7 @@ export function FashionCta() {
             lineHeight: 'var(--lh-body)',
           }}
         >
-          Cada prenda es unica - fabricada con proposito y diseñada para riders como tu. No dejes pasar la oportunidad.
+          Cada prenda es única - fabricada con propósito y diseñada para riders como tú. No dejes pasar la oportunidad.  
         </p>
 
         <div
