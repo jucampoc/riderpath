@@ -124,7 +124,7 @@ export default function PrivacidadPage() {
               textDecoration: 'none',
             }}
           >
-            contacto@riderpath.com.mx
+            riderpath.app@gmail.com
           </a>
         </div>
       </div>
