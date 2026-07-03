@@ -54,8 +54,8 @@ export function CommunityWhy() {
       const leftTl = gsap.timeline({
         scrollTrigger: {
           trigger:       sectionRef.current,
-          start:         'top 75%',
-          toggleActions: 'play reverse play reverse',
+          start:         'top 85%',
+          toggleActions: 'play none none reset',
         },
       })
 
@@ -69,8 +69,13 @@ export function CommunityWhy() {
       const rightTl = gsap.timeline({
         scrollTrigger: {
           trigger:       rightColRef.current,
-          start:         'top 80%',
-          toggleActions: 'play reverse play reverse',
+          start:         'top 85%',
+          toggleActions: 'play none none reset',
+          // "reset" pauses the timeline at time 0 with events suppressed, so the proxy-driven
+          // counter text (only updated via onUpdate) never gets the memo — force it back to 0.
+          onLeaveBack() {
+            numRefs.current.forEach((el) => { if (el) el.textContent = '0' })
+          },
         },
       })
 
@@ -95,11 +100,6 @@ export function CommunityWhy() {
           onComplete() {
             // Attach prefix/suffix only when counting finishes
             numEl.textContent = finalText
-          },
-          onReverseComplete() {
-            // Reset display cleanly to bare zero when fully reversed
-            proxy.n = 0
-            numEl.textContent = '0'
           },
         }, position)
 

@@ -7,10 +7,6 @@ const socialLinks = [
   { href: 'https://www.facebook.com/Riderpath?mibextid=ZbWKwL', label: 'Facebook' },
   { href: 'https://www.instagram.com/riderpath', label: 'Instagram' },
   { href: 'https://www.tiktok.com/@riderpathmx?_t=8bGBMhjiKdq&_r=1', label: 'TikTok' },
-  {
-    href: 'https://api.whatsapp.com/send/?phone=5215561371260&text&type=phone_number&app_absent=0',
-    label: 'WhatsApp',
-  },
 ]
 
 const footerNav = [
