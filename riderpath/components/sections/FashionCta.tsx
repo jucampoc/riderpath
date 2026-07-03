@@ -6,22 +6,29 @@ import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const WHATSAPP_HREF = 'https://api.whatsapp.com/send/?phone=5215561371260&text&type=phone_number&app_absent=0'
-
 export function FashionCta() {
   const sectionRef  = useRef<HTMLElement>(null)
   const headingRef  = useRef<HTMLHeadingElement>(null)
   const subtitleRef = useRef<HTMLParagraphElement>(null)
-  const buttonRef   = useRef<HTMLAnchorElement>(null)
+  const buttonsRef  = useRef<HTMLDivElement>(null)
 
   useIsomorphicLayoutEffect(() => {
-    gsap.set([headingRef.current, subtitleRef.current, buttonRef.current], { opacity: 0, y: 28 })
+    gsap.set([headingRef.current, subtitleRef.current, buttonsRef.current], { opacity: 0, y: 28 })
   }, [])
+
+  const handleEmailClick = () => {
+    const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    if (isMobile) {
+      window.location.href = 'mailto:riderpath.app@gmail.com?subject=Quiero%20un%20Jersey%20Riderpath'
+    } else {
+      window.open('https://mail.google.com/mail/?view=cm&to=riderpath.app@gmail.com&su=Quiero%20un%20Jersey%20Riderpath', '_blank')
+    }
+  }
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
     const ctx = gsap.context(() => {
-      gsap.to([headingRef.current, subtitleRef.current, buttonRef.current], {
+      gsap.to([headingRef.current, subtitleRef.current, buttonsRef.current], {
         opacity:  1,
         y:        0,
         duration: 0.8,
@@ -74,7 +81,7 @@ export function FashionCta() {
             marginBottom: 'var(--space-5)',
           }}
         >
-          ¿QUIERES VESTIR EL CAMINO?
+          TU JERSEY TE ESTA ESPERANDO
         </h2>
 
         <p
@@ -87,30 +94,121 @@ export function FashionCta() {
             lineHeight: 'var(--lh-body)',
           }}
         >
-          Escríbenos y te ayudamos a encontrar la prenda perfecta para tu estilo de vida.
+          Cada prenda es unica - fabricada con proposito y diseñada para riders como tu. No dejes pasar la oportunidad.
         </p>
 
-        <Link
-          ref={buttonRef}
-          href={WHATSAPP_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
+        <div
+          ref={buttonsRef}
           style={{
-            display:       'inline-block',
-            background:    '#000000',
-            color:         '#ffffff',
-            fontFamily:    'var(--font-display)',
-            fontWeight:    'var(--fw-bold)',
-            fontSize:      'var(--fs-h4)',
-            letterSpacing: 'var(--tracking-wide)',
-            textTransform: 'uppercase',
-            padding:       'var(--space-4) var(--space-8)',
-            borderRadius:  'var(--radius-pill)',
-            boxShadow:     '0 4px 14px rgba(0,0,0,0.4)',
+            display:        'flex',
+            gap:            'var(--space-4)',
+            flexWrap:       'wrap',
+            justifyContent: 'center',
+            alignItems:     'center',
+            marginTop:      'var(--space-6)',
           }}
         >
-          Contactar por WhatsApp
-        </Link>
+          <button
+            type="button"
+            onClick={handleEmailClick}
+            style={{
+              display:        'inline-flex',
+              flexDirection:  'column',
+              alignItems:     'center',
+              justifyContent: 'center',
+              height:         '52px',
+              padding:        '0 var(--space-6)',
+              background:     '#000000',
+              color:          '#ffffff',
+              borderRadius:   'var(--radius-pill)',
+              boxShadow:      '0 4px 14px rgba(0,0,0,0.4)',
+              transition:     'background var(--dur-base) var(--ease-out)',
+              textDecoration: 'none',
+              border:         'none',
+              cursor:         'pointer',
+              appearance:     'none',
+              font:           'inherit',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = '#1a1a1a' }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = '#000000' }}
+          >
+            <span
+              style={{
+                fontFamily:    'var(--font-display)',
+                fontWeight:    'var(--fw-bold)',
+                fontSize:      'var(--fs-sm)',
+                letterSpacing: 'var(--tracking-wide)',
+                textTransform: 'uppercase',
+                lineHeight:    1.1,
+              }}
+            >
+              Escríbenos y pide el tuyo
+            </span>
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize:   'var(--fs-xs)',
+                opacity:    0.75,
+                lineHeight: 1.1,
+                marginTop:  2,
+              }}
+            >
+              riderpath.app@gmail.com
+            </span>
+          </button>
+
+          <Link
+            href="https://www.instagram.com/riderpath"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display:        'inline-flex',
+              flexDirection:  'column',
+              alignItems:     'center',
+              justifyContent: 'center',
+              height:         '52px',
+              padding:        '0 var(--space-6)',
+              background:     'transparent',
+              color:          '#ffffff',
+              border:         '2px solid rgba(255,255,255,0.6)',
+              borderRadius:   'var(--radius-pill)',
+              transition:     'background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out)',
+              textDecoration: 'none',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background   = 'rgba(255,255,255,0.1)'
+              e.currentTarget.style.borderColor  = '#ffffff'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background   = 'transparent'
+              e.currentTarget.style.borderColor  = 'rgba(255,255,255,0.6)'
+            }}
+          >
+            <span
+              style={{
+                fontFamily:    'var(--font-display)',
+                fontWeight:    'var(--fw-bold)',
+                fontSize:      'var(--fs-sm)',
+                letterSpacing: 'var(--tracking-wide)',
+                textTransform: 'uppercase',
+                lineHeight:    1.1,
+              }}
+            >
+              Descúbrelo en Instagram
+            </span>
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize:   'var(--fs-xs)',
+                opacity:    0.75,
+                lineHeight: 1.1,
+                marginTop:  2,
+              }}
+            >
+              @riderpath
+            </span>
+          </Link>
+        </div>
       </div>
     </section>
   )

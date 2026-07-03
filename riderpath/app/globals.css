@@ -458,3 +458,21 @@ strong {
     aspect-ratio: unset;
   }
 }
+
+/* CommunityJoin — responsive 3-card social grid */
+.community-join-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .community-join-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .community-join-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

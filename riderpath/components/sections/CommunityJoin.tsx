@@ -1,35 +1,83 @@
 'use client'
 
 import Link from 'next/link'
+import { Music2 } from 'lucide-react'
 
-const PLATFORMS = [
+type IconProps = { size?: number; color?: string; style?: React.CSSProperties }
+
+// lucide-react no longer ships brand/logo icons (Facebook, Instagram, etc.) —
+// these are drawn inline in the same stroke style as the rest of the icon set.
+function FacebookIcon({ size = 24, color = 'currentColor', style }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={style}
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  )
+}
+
+function InstagramIcon({ size = 24, color = 'currentColor', style }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={style}
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  )
+}
+
+const PLATFORMS: {
+  name:   string
+  Icon:   React.ComponentType<IconProps>
+  handle: string
+  stat:   string
+  href:   string
+}[] = [
   {
-    name:   'Facebook',
-    symbol: 'F',
+    name:   'FACEBOOK',
+    Icon:   FacebookIcon,
     handle: '/Riderpath',
+    stat:   '+11K seguidores',
     href:   'https://www.facebook.com/Riderpath?mibextid=ZbWKwL',
   },
   {
-    name:   'Instagram',
-    symbol: 'Ig',
+    name:   'INSTAGRAM',
+    Icon:   InstagramIcon,
     handle: '@riderpath',
+    stat:   '+5K seguidores',
     href:   'https://www.instagram.com/riderpath',
   },
   {
-    name:   'TikTok',
-    symbol: 'Tt',
+    name:   'TIKTOK',
+    Icon:   Music2,
     handle: '@riderpathmx',
+    stat:   '+1K seguidores · +7K me gusta',
     href:   'https://www.tiktok.com/@riderpathmx?_t=8bGBMhjiKdq&_r=1',
-  },
-  {
-    name:   'WhatsApp',
-    symbol: 'W',
-    handle: 'Comunidad MX',
-    href:   'https://api.whatsapp.com/send/?phone=5215561371260&text&type=phone_number&app_absent=0',
   },
 ]
 
-function SocialCard({ name, symbol, handle, href }: (typeof PLATFORMS)[number]) {
+function SocialCard({ name, Icon, handle, stat, href }: (typeof PLATFORMS)[number]) {
   return (
     <Link
       href={href}
@@ -39,47 +87,32 @@ function SocialCard({ name, symbol, handle, href }: (typeof PLATFORMS)[number]) 
         display:        'flex',
         flexDirection:  'column',
         alignItems:     'center',
-        gap:            'var(--space-4)',
-        background:     'rgba(255,255,255,0.10)',
-        border:         '1px solid rgba(255,255,255,0.20)',
+        background:     'linear-gradient(135deg, #1a1a1a 0%, #000000 100%)',
+        border:         '1px solid rgba(255,255,255,0.15)',
         borderRadius:   'var(--radius-lg)',
         padding:        'var(--space-6)',
+        boxShadow:      '0 8px 32px rgba(0,0,0,0.4)',
         color:          'var(--rp-white)',
         textDecoration: 'none',
         transition:     'background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out)',
       }}
       onMouseEnter={(e) => {
         const el = e.currentTarget as HTMLAnchorElement
-        el.style.background = 'rgba(255,255,255,0.18)'
-        el.style.transform   = 'translateY(-2px)'
+        el.style.background = 'linear-gradient(135deg, #2a2a2a 0%, #111111 100%)'
+        el.style.transform  = 'translateY(-4px)'
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget as HTMLAnchorElement
-        el.style.background = 'rgba(255,255,255,0.10)'
-        el.style.transform   = 'translateY(0)'
+        el.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #000000 100%)'
+        el.style.transform  = 'translateY(0)'
       }}
     >
-      {/* Icon placeholder — large display symbol */}
-      <div
+      <Icon
+        size={40}
+        color="#ffffff"
+        style={{ marginBottom: 'var(--space-3)' }}
         aria-hidden="true"
-        style={{
-          width:          64,
-          height:         64,
-          borderRadius:   'var(--radius-md)',
-          background:     'rgba(255,255,255,0.15)',
-          display:        'flex',
-          alignItems:     'center',
-          justifyContent: 'center',
-          fontFamily:     'var(--font-display)',
-          fontSize:       'var(--fs-h3)',
-          fontWeight:     'var(--fw-bold)',
-          color:          'var(--rp-white)',
-          letterSpacing:  'var(--tracking-tight)',
-          flexShrink:     0,
-        }}
-      >
-        {symbol}
-      </div>
+      />
 
       <div style={{ textAlign: 'center' }}>
         <p
@@ -105,6 +138,17 @@ function SocialCard({ name, symbol, handle, href }: (typeof PLATFORMS)[number]) 
           }}
         >
           {handle}
+        </p>
+        <p
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize:   'var(--fs-xs)',
+            color:      'rgba(255,255,255,0.6)',
+            marginTop:  'var(--space-2)',
+            marginBottom: 0,
+          }}
+        >
+          {stat}
         </p>
       </div>
     </Link>
@@ -170,9 +214,9 @@ export function CommunityJoin() {
           Síguenos, comparte tu rodada y conecta con nuestra comunidad de motociclistas con autenticidad.
         </p>
 
-        {/* Social cards — 4 cols desktop, 2x2 mobile */}
+        {/* Social cards — 3 cols desktop, 2 cols tablet, 1 col mobile */}
         <div
-          className="grid grid-cols-2 md:grid-cols-4"
+          className="community-join-grid"
           style={{ gap: 'var(--space-4)' }}
         >
           {PLATFORMS.map((platform) => (
