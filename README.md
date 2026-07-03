@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="riderpath/public/images/logos/logo-stack-white.png" alt="Riderpath" width="280" />
+<img src="riderpath/public/images/logos/icono1024x1024.png" alt="Riderpath" width="280" />
 
 <br />
 <br />
