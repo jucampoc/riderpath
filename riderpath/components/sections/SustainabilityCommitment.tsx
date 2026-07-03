@@ -15,12 +15,12 @@ const PROCESS_BLOCKS = [
   {
     Icon:  Shirt,
     title: 'Algodón premium',
-    note:  'Ligera, transpirable y resistente al camino',
+    note:  'Diseño impecable y comodidad que marca la diferencia.',
   },
   {
     Icon:  Gem,
-    title: 'Piel artesanal',
-    note:  'Menos residuos, más kilómetros con conciencia',
+    title: 'MARROQUINERÍA ARTESANAL',
+    note:  'Piel auténtica que respeta al planeta. Un lujo que perdura.',
   },
 ]
 
