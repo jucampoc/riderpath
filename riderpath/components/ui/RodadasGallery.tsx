@@ -10,38 +10,42 @@ interface RodadasGalleryProps {
   images: RodadaImage[]
 }
 
-const PAGE_SIZE = 6
+const PAGE_SIZE = 9
 
 export function RodadasGallery({ images }: RodadasGalleryProps) {
-  const [currentPage, setCurrentPage] = useState<0 | 1>(0)
+  const [currentPage, setCurrentPage] = useState(0)
   const isSwitchingRef = useRef(false)
 
   const sectionRef = useRef<HTMLDivElement>(null)
   const desktopImageRefs = useRef<(HTMLImageElement | null)[]>([])
 
-  const hasMore = images.length > PAGE_SIZE
-  const visibleImages = currentPage === 0
-    ? images.slice(0, PAGE_SIZE)
-    : images.slice(PAGE_SIZE)
+  const totalPages = Math.ceil(images.length / PAGE_SIZE)
+  const showPagination = images.length > PAGE_SIZE
+  const hasPrevPage = currentPage > 0
+  const hasNextPage = currentPage < totalPages - 1
 
-  const handleTogglePage = () => {
+  const visibleImages = images.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
+
+  const goToPage = (next: number) => {
     if (isSwitchingRef.current) return
-    const next = currentPage === 0 ? 1 : 0
     const outgoing = desktopImageRefs.current.filter(Boolean) as HTMLImageElement[]
 
-    if (outgoing.length === 0) {
+    const commit = () => {
+      isSwitchingRef.current = false
       setCurrentPage(next)
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    if (outgoing.length === 0) {
+      commit()
       return
     }
 
     isSwitchingRef.current = true
     gsap.to(outgoing, {
       opacity: 0,
-      duration: 0.3,
-      onComplete: () => {
-        isSwitchingRef.current = false
-        setCurrentPage(next)
-      },
+      duration: 0.25,
+      onComplete: commit,
     })
   }
 
@@ -73,8 +77,8 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
 
     const tween = gsap.fromTo(
       els,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08 }
+      { opacity: 0, y: 15 },
+      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.06 }
     )
 
     return () => { tween.kill() }
@@ -101,15 +105,30 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
         <RodadasMobileCarousel images={images} />
       </div>
 
-      {hasMore && (
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--space-6)' }}>
-          <button
-            type="button"
-            onClick={handleTogglePage}
-            className="rodadas-gallery-button"
-          >
-            {currentPage === 0 ? 'Ver más fotos' : 'Volver'}
-          </button>
+      {showPagination && (
+        <div className="rodadas-gallery-pagination">
+          <div className="rodadas-gallery-pagination-slot">
+            {hasPrevPage && (
+              <button
+                type="button"
+                onClick={() => goToPage(currentPage - 1)}
+                className="rodadas-gallery-nav-button"
+              >
+                <span aria-hidden="true">←</span> Volver atrás
+              </button>
+            )}
+          </div>
+          <div className="rodadas-gallery-pagination-slot">
+            {hasNextPage && (
+              <button
+                type="button"
+                onClick={() => goToPage(currentPage + 1)}
+                className="rodadas-gallery-nav-button"
+              >
+                Ver más fotos <span aria-hidden="true">→</span>
+              </button>
+            )}
+          </div>
         </div>
       )}
     </div>
