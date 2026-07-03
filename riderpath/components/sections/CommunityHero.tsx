@@ -62,7 +62,7 @@ export function CommunityHero() {
             margin:    0,
           }}
         >
-          Riderpath es el punto de encuentro de motociclistas viajeros que comparten una misma pasión por el camino.
+          Riderpath es el punto de encuentro de motociclistas que viajan y que comparten una misma pasión por el camino.
         </p>
 
       </div>
