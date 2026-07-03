@@ -15,7 +15,7 @@ const SECTIONS = [
   {
     number: 'III',
     title:  'Cómo oponerte',
-    body:   'Si no deseas que usemos tus datos para fines no esenciales, puedes notificarnos por escrito a contacto@riderpath.com.mx dentro de los 5 días hábiles siguientes a conocer este aviso.',
+    body:   'Si no deseas que usemos tus datos para fines no esenciales, puedes notificarnos por escrito a riderpath.app@gmail.com dentro de los 5 días hábiles siguientes a conocer este aviso.',
   },
   {
     number: 'IV',
