@@ -8,13 +8,7 @@ import { JerseyCard, type JerseyCardProps } from '@/components/ui/JerseyCard'
 
 const JERSEYS: JerseyCardProps[] = [
   {
-    name:        'Jersey Clásico Vino',
-    gender:      'hombre',
-    frontImage:  '/images/moda/camiseta_1_frente_hombre.png',
-    backImage:   '/images/moda/camiseta_1_espalda_hombre.png',
-  },
-  {
-    name:             'Jersey Riderpath Blanco',
+    name:             'Jersey Insignia',
     gender:           'hombre',
     frontImage:       '/images/moda/camiseta_2_frente_hombre.png',
     backImage:        '/images/moda/camiseta_2_espalda_hombre.png',
@@ -23,7 +17,7 @@ const JERSEYS: JerseyCardProps[] = [
     backImagePosition: 'center',
   },
   {
-    name:          'Jersey Riderpath Blanco',
+    name:          'Jersey Insignia',
     gender:        'mujer',
     frontImage:    '/images/moda/camiseta_2_frente_mujer.png',
     backImage:     '/images/moda/camiseta_2_espalda_mujer.png',
@@ -32,13 +26,19 @@ const JERSEYS: JerseyCardProps[] = [
     imageBg:       'var(--rp-asphalt-800)',
   },
   {
-    name:        'Jersey Azul Performance',
+    name:        'Jersey Edición Magenta',
+    gender:      'hombre',
+    frontImage:  '/images/moda/camiseta_1_frente_hombre.png',
+    backImage:   '/images/moda/camiseta_1_espalda_hombre.png',
+  },
+  {
+    name:        'Jersey Edición Performance',
     gender:      'hombre',
     frontImage:  '/images/moda/frente_hombre_azul.png',
     backImage:   '/images/moda/espalda_hombre_azul.png',
   },
   {
-    name:        'Jersey Azul Performance',
+    name:        'Jersey Edición Performance',
     gender:      'mujer',
     frontImage:  '/images/moda/frente_mujer_azul.png',
     backImage:   '/images/moda/espalda_mujer_azul.png',

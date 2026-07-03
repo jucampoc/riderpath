@@ -168,8 +168,8 @@ export function CommunityCta() {
           href="/community#join"
           style={{
             display:       'inline-block',
-            background:    'var(--rp-amber)',
-            color:         'var(--rp-asphalt-900)',
+            background:    '#000000',
+            color:         '#ffffff',
             fontFamily:    'var(--font-display)',
             fontWeight:    700,
             fontSize:      'var(--fs-h4)',
@@ -177,7 +177,7 @@ export function CommunityCta() {
             textTransform: 'uppercase',
             padding:       'var(--space-4) var(--space-8)',
             borderRadius:  'var(--radius-sm)',
-            boxShadow:     '0 4px 20px rgba(232,163,59,0.40)',
+            boxShadow:     '0 4px 14px rgba(0,0,0,0.4)',
           }}
           onMouseEnter={(e) => gsap.to(e.currentTarget, { y: -2, duration: 0.3, ease: 'power2.out' })}
           onMouseLeave={(e) => gsap.to(e.currentTarget, { y: 0,  duration: 0.3, ease: 'power2.out' })}

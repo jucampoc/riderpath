@@ -113,7 +113,7 @@ export function SustainabilityCommitment() {
                 margin:     0,
               }}
             >
-              En 2023 nos incorporamos a la industria de la moda con diseños exclusivos Riderpath®: hoodies de algodón premium y camisetas deportivas elaboradas 100% de botellas PET recicladas. En 2026, lanzamos nuestra categoría de accesorios de piel auténtica: piezas exclusivas y artesanales confeccionadas por Riderpath®.
+              En 2023 nos incorporamos a la industria de la moda con diseños exclusivos Riderpath®: hoodies de algodón premium y camisetas deportivas elaboradas 100% de botellas PET recicladas. En 2026, lanzamos nuestra categoría de accesorios de cuero auténtico: piezas exclusivas y artesanales confeccionadas por Riderpath®.
             </p>
           </div>
 

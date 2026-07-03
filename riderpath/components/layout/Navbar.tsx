@@ -9,7 +9,7 @@ const navLinks = [
   { href: '/what-is', label: 'Qué es' },
   // { href: '/benefits', label: 'Beneficios' },
   { href: '/community', label: 'Comunidad' },
-  { href: '/comunidad-rodadas', label: 'Rodadas' },
+  // { href: '/comunidad-rodadas', label: 'Rodadas' },
 ]
 
 export default function Navbar() {

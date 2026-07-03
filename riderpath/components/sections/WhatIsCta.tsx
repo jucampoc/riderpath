@@ -65,7 +65,7 @@ export function WhatIsCta() {
           ref={subtitleRef}
           style={{ fontSize: 'var(--fs-lead)', color: 'rgba(255,255,255,0.88)', lineHeight: 'var(--lh-body)', marginBottom: 'var(--space-8)' }}
         >
-          Únete a la comunidad de motociclistas con autenticidad más comprometida de México.
+          Únete a la comunidad de motociclistas con autenticidad más comprometida de habla hispana.
         </p>
 
         <div ref={buttonRef}>

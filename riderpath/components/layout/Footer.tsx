@@ -20,7 +20,7 @@ const footerNav = [
       { href: '/what-is',           label: 'Qué es' },
       // { href: '/benefits',          label: 'Beneficios' },
       { href: '/community',         label: 'Comunidad' },
-      { href: '/comunidad-rodadas', label: 'Rodadas' },
+      // { href: '/comunidad-rodadas', label: 'Rodadas' },
       { href: '/', label: 'Moda' },
     ],
   },
