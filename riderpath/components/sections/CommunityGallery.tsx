@@ -49,11 +49,12 @@ interface Props {
 }
 
 export function CommunityGallery({ images }: Props) {
-  const sectionRef   = useRef<HTMLElement>(null)
-  const eyebrowRef   = useRef<HTMLParagraphElement>(null)
-  const headingRef   = useRef<HTMLHeadingElement>(null)
-  const cardRefs     = useRef<(HTMLDivElement | null)[]>([])
-  const parallaxRefs = useRef<(HTMLDivElement | null)[]>([])
+  const sectionRef        = useRef<HTMLElement>(null)
+  const eyebrowRef        = useRef<HTMLParagraphElement>(null)
+  const headingRef        = useRef<HTMLHeadingElement>(null)
+  const videoContainerRef = useRef<HTMLDivElement>(null)
+  const cardRefs          = useRef<(HTMLDivElement | null)[]>([])
+  const parallaxRefs      = useRef<(HTMLDivElement | null)[]>([])
 
   // Two image layers per card — A is initially visible, B starts off-screen
   const layerARefs   = useRef<(HTMLDivElement | null)[]>([])
@@ -92,6 +93,7 @@ export function CommunityGallery({ images }: Props) {
     })
 
     gsap.set([eyebrowRef.current, headingRef.current], { opacity: 0, y: 24 })
+    gsap.set(videoContainerRef.current, { opacity: 0, scale: 0.96 })
     gsap.set(cardRefs.current.filter(Boolean), { opacity: 0, y: 8 })
   }, [])
 
@@ -104,6 +106,14 @@ export function CommunityGallery({ images }: Props) {
         opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12,
         scrollTrigger: {
           trigger: sectionRef.current, start: 'top 80%',
+          toggleActions: 'play reverse play reverse',
+        },
+      })
+
+      gsap.to(videoContainerRef.current, {
+        opacity: 1, scale: 1, duration: 1, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: videoContainerRef.current, start: 'top 80%',
           toggleActions: 'play reverse play reverse',
         },
       })
@@ -248,6 +258,35 @@ export function CommunityGallery({ images }: Props) {
         >
           El camino en imágenes
         </h2>
+
+        <div
+          ref={videoContainerRef}
+          style={{
+            maxWidth:     '900px',
+            margin:       '0 auto',
+            borderRadius: 'var(--radius-xl)',
+            overflow:     'hidden',
+            boxShadow:    'var(--shadow-xl)',
+            marginBottom: 'var(--space-8)',
+            willChange:   'transform, opacity',
+          }}
+        >
+          <video
+            src="/videos/Video_Riderpath.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls={false}
+            controlsList="nodownload"
+            style={{
+              width:      '100%',
+              display:    'block',
+              aspectRatio: '16/9',
+              objectFit:  'cover',
+            }}
+          />
+        </div>
 
         {/*
           Mobile  (<768 px): single column — sierra (4:3) on top, tequila + baja (16:9) below
