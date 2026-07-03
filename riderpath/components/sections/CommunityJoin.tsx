@@ -1,7 +1,11 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Music2 } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect'
 
 type IconProps = { size?: number; color?: string; style?: React.CSSProperties }
 
@@ -156,8 +160,61 @@ function SocialCard({ name, Icon, handle, stat, href }: (typeof PLATFORMS)[numbe
 }
 
 export function CommunityJoin() {
+  const sectionRef       = useRef<HTMLElement>(null)
+  const eyebrowRef       = useRef<HTMLParagraphElement>(null)
+  const headingRef       = useRef<HTMLHeadingElement>(null)
+  const subtitleRef      = useRef<HTMLParagraphElement>(null)
+  const cardsContainerRef = useRef<HTMLDivElement>(null)
+  const cardRefs         = useRef<(HTMLDivElement | null)[]>([])
+
+  // Hide animated elements before first paint to prevent FOUC
+  useIsomorphicLayoutEffect(() => {
+    gsap.set([eyebrowRef.current, headingRef.current, subtitleRef.current], { opacity: 0, y: 30 })
+    cardRefs.current.forEach((el) => { if (el) gsap.set(el, { opacity: 0, scale: 0.88, y: 20 }) })
+  }, [])
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+
+    const ctx = gsap.context(() => {
+
+      // — Heading group: eyebrow, H2, subtitle fade-up with stagger —
+      gsap.to([eyebrowRef.current, headingRef.current, subtitleRef.current], {
+        opacity:  1,
+        y:        0,
+        duration: 0.7,
+        ease:     'power3.out',
+        stagger:  0.15,
+        scrollTrigger: {
+          trigger:       sectionRef.current,
+          start:         'top 85%',
+          toggleActions: 'play none none reset',
+        },
+      })
+
+      // — Social cards: scale + fade + rise with stagger —
+      gsap.to(cardRefs.current, {
+        opacity:  1,
+        scale:    1,
+        y:        0,
+        duration: 0.6,
+        ease:     'back.out(1.4)',
+        stagger:  0.15,
+        scrollTrigger: {
+          trigger:       cardsContainerRef.current,
+          start:         'top 85%',
+          toggleActions: 'play none none reset',
+        },
+      })
+
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
     <section
+      ref={sectionRef}
       id="join"
       style={{
         padding:    'var(--space-10) var(--gutter)',
@@ -187,6 +244,7 @@ export function CommunityJoin() {
       >
         {/* Header */}
         <p
+          ref={eyebrowRef}
           className="rp-eyebrow"
           style={{ color: 'rgba(255,255,255,0.75)', marginBottom: 'var(--space-4)' }}
         >
@@ -194,6 +252,7 @@ export function CommunityJoin() {
         </p>
 
         <h2
+          ref={headingRef}
           style={{
             color:        'var(--rp-white)',
             marginBottom: 'var(--space-5)',
@@ -203,6 +262,7 @@ export function CommunityJoin() {
         </h2>
 
         <p
+          ref={subtitleRef}
           style={{
             fontSize:   'var(--fs-lead)',
             color:      'rgba(255,255,255,0.85)',
@@ -216,11 +276,18 @@ export function CommunityJoin() {
 
         {/* Social cards — 3 cols desktop, 2 cols tablet, 1 col mobile */}
         <div
+          ref={cardsContainerRef}
           className="community-join-grid"
-          style={{ gap: 'var(--space-4)' }}
+          style={{ gap: 'var(--space-4)', willChange: 'transform, opacity' }}
         >
-          {PLATFORMS.map((platform) => (
-            <SocialCard key={platform.name} {...platform} />
+          {PLATFORMS.map((platform, i) => (
+            <div
+              key={platform.name}
+              ref={(el) => { cardRefs.current[i] = el }}
+              style={{ display: 'grid' }}
+            >
+              <SocialCard {...platform} />
+            </div>
           ))}
         </div>
       </div>
