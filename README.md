@@ -43,13 +43,13 @@ Desde su fundación, Riderpath trabaja para sensibilizar y concientizar a la com
 
 Este repositorio contiene el **sitio web oficial e informativo de Riderpath®** - una plataforma de presentación, marketing y captación de la comunidad biker.
 
-riderpath/
-├── riderpath/          # Proyecto Next.js (sitio web)
-│   ├── app/            # Páginas y rutas
-│   ├── components/     # Componentes reutilizables
-│   ├── public/         # Assets estáticos
-│   └── README.md       # Documentación técnica
-└── README.md           # Este archivo
+    riderpath/
+    ├── riderpath/          # Proyecto Next.js (sitio web)
+    │   ├── app/            # Páginas y rutas
+    │   ├── components/     # Componentes reutilizables
+    │   ├── public/         # Assets estáticos
+    │   └── README.md       # Documentación técnica
+    └── README.md           # Este archivo
 
 📖 Para documentación técnica, instrucciones de instalación y guía de desarrollo, consulta el **[README del proyecto](riderpath/README.md)**.
 
@@ -86,13 +86,11 @@ Todas las camisetas deportivas están fabricadas **100% con tela de botellas PET
 
 - 📧 **Email:** [riderpath.app@gmail.com](https://mail.google.com/mail/?view=cm&to=riderpath.app@gmail.com&su=Contacto%20Riderpath)
 - 📸 **Instagram:** [@riderpath](https://www.instagram.com/riderpath)
-- 💬 **WhatsApp:** [+52 55 6137 1260](https://api.whatsapp.com/send/?phone=5215561371260)
 
 ---
 
 <div align="center">
 
-**Hecho en México 🇲🇽 con pasión por el camino**
 
 <br />
 
