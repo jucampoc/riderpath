@@ -106,7 +106,7 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
       </div>
 
       {showPagination && (
-        <div className="rodadas-gallery-pagination">
+        <div className="rodadas-gallery-pagination hidden md:flex">
           <div className="rodadas-gallery-pagination-slot">
             {hasPrevPage && (
               <button

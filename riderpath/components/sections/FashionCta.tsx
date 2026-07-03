@@ -168,20 +168,21 @@ export function FashionCta() {
               justifyContent: 'center',
               height:         '52px',
               padding:        '0 var(--space-6)',
-              background:     'transparent',
-              color:          '#ffffff',
-              border:         '2px solid rgba(255,255,255,0.6)',
+              background:     '#ffffff',
+              color:          '#000000',
+              border:         'none',
               borderRadius:   'var(--radius-pill)',
-              transition:     'background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out)',
+              boxShadow:      '0 4px 14px rgba(255,255,255,0.25)',
+              transition:     'background var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out)',
               textDecoration: 'none',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background   = 'rgba(255,255,255,0.1)'
-              e.currentTarget.style.borderColor  = '#ffffff'
+              e.currentTarget.style.background = '#f0f0f0'
+              e.currentTarget.style.boxShadow   = '0 4px 20px rgba(255,255,255,0.35)'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background   = 'transparent'
-              e.currentTarget.style.borderColor  = 'rgba(255,255,255,0.6)'
+              e.currentTarget.style.background = '#ffffff'
+              e.currentTarget.style.boxShadow   = '0 4px 14px rgba(255,255,255,0.25)'
             }}
           >
             <span
