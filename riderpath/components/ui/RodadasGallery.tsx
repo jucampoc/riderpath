@@ -11,40 +11,18 @@ interface RodadasGalleryProps {
 }
 
 const PAGE_SIZE = 6
-const SWIPE_THRESHOLD = 50
-const SLIDE_WIDTH_PCT = 76
-const SLIDE_PEEK_PCT = (100 - SLIDE_WIDTH_PCT) / 2
 
 export function RodadasGallery({ images }: RodadasGalleryProps) {
   const [currentPage, setCurrentPage] = useState<0 | 1>(0)
-  const [activeIndex, setActiveIndex] = useState(0)
-  const touchStartXRef  = useRef<number | null>(null)
-  const isSwitchingRef  = useRef(false)
+  const isSwitchingRef = useRef(false)
 
-  const sectionRef        = useRef<HTMLDivElement>(null)
-  const desktopImageRefs  = useRef<(HTMLImageElement | null)[]>([])
-  const carouselImageRefs = useRef<(HTMLImageElement | null)[]>([])
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const desktopImageRefs = useRef<(HTMLImageElement | null)[]>([])
 
   const hasMore = images.length > PAGE_SIZE
   const visibleImages = currentPage === 0
     ? images.slice(0, PAGE_SIZE)
     : images.slice(PAGE_SIZE)
-
-  const goToPrev = () => setActiveIndex((i) => Math.max(0, i - 1))
-  const goToNext = () => setActiveIndex((i) => Math.min(images.length - 1, i + 1))
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartXRef.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartXRef.current === null) return
-    const delta = e.changedTouches[0].clientX - touchStartXRef.current
-    touchStartXRef.current = null
-
-    if (delta > SWIPE_THRESHOLD) goToPrev()
-    else if (delta < -SWIPE_THRESHOLD) goToNext()
-  }
 
   const handleTogglePage = () => {
     if (isSwitchingRef.current) return
@@ -58,7 +36,7 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
 
     isSwitchingRef.current = true
     gsap.to(outgoing, {
-      opacity:  0,
+      opacity: 0,
       duration: 0.3,
       onComplete: () => {
         isSwitchingRef.current = false
@@ -102,16 +80,6 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
     return () => { tween.kill() }
   }, [currentPage])
 
-  // Mobile carousel — subtle scale pop for the newly active image
-  useEffect(() => {
-    const el = carouselImageRefs.current[activeIndex]
-    if (!el) return
-
-    gsap.fromTo(el, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'power2.out' })
-  }, [activeIndex])
-
-  const trackTransform = `translateX(calc(${SLIDE_PEEK_PCT}% - ${activeIndex} * (${SLIDE_WIDTH_PCT}% + var(--space-3))))`
-
   return (
     <div ref={sectionRef} style={{ willChange: 'transform, opacity' }}>
       <div className="rodadas-gallery-desktop">
@@ -130,64 +98,7 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
       </div>
 
       <div className="rodadas-gallery-mobile">
-        {images.length > 0 && (
-          <>
-            <div
-              className="rodadas-carousel-viewport"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div className="rodadas-carousel-track" style={{ transform: trackTransform }}>
-                {images.map((image, i) => {
-                  const isActive = i === activeIndex
-                  return (
-                    <div
-                      key={image.src}
-                      className="rodadas-carousel-slide"
-                      style={{
-                        transform: `scale(${isActive ? 1 : 0.85})`,
-                        opacity:   isActive ? 1 : 0.4,
-                      }}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        ref={(el) => { carouselImageRefs.current[i] = el }}
-                        src={image.src}
-                        alt={image.caption}
-                        loading="lazy"
-                        className="rodadas-carousel-image"
-                        style={{ willChange: 'transform, opacity' }}
-                      />
-                    </div>
-                  )
-                })}
-              </div>
-
-              <button
-                type="button"
-                aria-label="Foto anterior"
-                onClick={goToPrev}
-                disabled={activeIndex === 0}
-                className="rodadas-carousel-arrow rodadas-carousel-arrow-left"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                aria-label="Foto siguiente"
-                onClick={goToNext}
-                disabled={activeIndex === images.length - 1}
-                className="rodadas-carousel-arrow rodadas-carousel-arrow-right"
-              >
-                ›
-              </button>
-            </div>
-
-            <p key={activeIndex} className="rodadas-carousel-caption">
-              {images[activeIndex].caption}
-            </p>
-          </>
-        )}
+        <RodadasMobileCarousel images={images} />
       </div>
 
       {hasMore && (
@@ -202,5 +113,183 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
         </div>
       )}
     </div>
+  )
+}
+
+const SWIPE_THRESHOLD = 50
+const SLIDE_WIDTH_RATIO = 0.7
+const SLIDE_TRANSITION = 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+
+function RodadasMobileCarousel({ images }: { images: RodadaImage[] }) {
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const touchStartXRef = useRef(0)
+  const isDraggingRef = useRef(false)
+  const dragOffsetRef = useRef(0)
+
+  const [containerWidth, setContainerWidth] = useState(0)
+  // Index into the cloned array: [last, ...images, first]. Starts on the real first image.
+  const [currentSlide, setCurrentSlide] = useState(1)
+  const [isAnimating, setIsAnimating] = useState(true)
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragOffset, setDragOffset] = useState(0)
+
+  // Measure the viewport before paint so the first frame renders at the right width
+  useIsomorphicLayoutEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    setContainerWidth(el.clientWidth)
+  }, [])
+
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    const observer = new ResizeObserver(() => setContainerWidth(el.clientWidth))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  // After a silent (non-animated) index correction, restore the transition on the next frame
+  useEffect(() => {
+    if (isAnimating) return
+    const id = requestAnimationFrame(() => setIsAnimating(true))
+    return () => cancelAnimationFrame(id)
+  }, [isAnimating])
+
+  if (images.length === 0) return null
+
+  if (images.length === 1) {
+    return (
+      <>
+        <div className="rodadas-carousel-viewport">
+          <div className="rodadas-carousel-slide" style={{ width: '70%', margin: '0 auto' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={images[0].src} alt={images[0].caption} loading="lazy" className="rodadas-carousel-image" />
+          </div>
+        </div>
+        <p className="rodadas-carousel-caption">{images[0].caption}</p>
+      </>
+    )
+  }
+
+  const clonedImages = [images[images.length - 1], ...images, images[0]]
+  const lastIndex = clonedImages.length - 1 // clone of the first image
+  const slideWidth = containerWidth * SLIDE_WIDTH_RATIO
+  const gutter = (containerWidth - slideWidth) / 2
+  const translateX = gutter - currentSlide * slideWidth + dragOffset
+  const realIndex = ((currentSlide - 1) % images.length + images.length) % images.length
+
+  const goToPrev = () => {
+    if (currentSlide === 0) return
+    setIsAnimating(true)
+    setCurrentSlide((s) => s - 1)
+  }
+
+  const goToNext = () => {
+    if (currentSlide === lastIndex) return
+    setIsAnimating(true)
+    setCurrentSlide((s) => s + 1)
+  }
+
+  const handleTransitionEnd = () => {
+    if (currentSlide === 0) {
+      setIsAnimating(false)
+      setCurrentSlide(images.length)
+    } else if (currentSlide === lastIndex) {
+      setIsAnimating(false)
+      setCurrentSlide(1)
+    }
+  }
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX
+    isDraggingRef.current = true
+    setIsDragging(true)
+  }
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDraggingRef.current) return
+    const offset = e.touches[0].clientX - touchStartXRef.current
+    dragOffsetRef.current = offset
+    setDragOffset(offset)
+  }
+
+  const handleTouchEnd = () => {
+    if (!isDraggingRef.current) return
+    isDraggingRef.current = false
+    setIsDragging(false)
+    const delta = dragOffsetRef.current
+    dragOffsetRef.current = 0
+    setDragOffset(0)
+
+    if (delta > SWIPE_THRESHOLD) goToPrev()
+    else if (delta < -SWIPE_THRESHOLD) goToNext()
+  }
+
+  return (
+    <>
+      <div
+        ref={viewportRef}
+        className="rodadas-carousel-viewport"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div
+          className="rodadas-carousel-track"
+          style={{
+            transform: `translateX(${translateX}px)`,
+            transition: isAnimating && !isDragging ? SLIDE_TRANSITION : 'none',
+          }}
+          onTransitionEnd={handleTransitionEnd}
+        >
+          {clonedImages.map((image, i) => {
+            const distance = Math.abs(i - currentSlide)
+            const isCenter = distance === 0
+            const isAdjacent = distance === 1
+
+            return (
+              <div
+                key={`${image.src}-${i}`}
+                className="rodadas-carousel-slide"
+                style={{
+                  width: slideWidth,
+                  opacity: isCenter ? 1 : isAdjacent ? 0.4 : 0.2,
+                  transform: `scale(${isCenter ? 1 : isAdjacent ? 0.88 : 0.82})`,
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={image.src}
+                  alt={image.caption}
+                  loading="lazy"
+                  className="rodadas-carousel-image"
+                />
+              </div>
+            )
+          })}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Foto anterior"
+          onClick={goToPrev}
+          className="rodadas-carousel-arrow rodadas-carousel-arrow-left"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          aria-label="Foto siguiente"
+          onClick={goToNext}
+          className="rodadas-carousel-arrow rodadas-carousel-arrow-right"
+        >
+          ›
+        </button>
+      </div>
+
+      <p key={realIndex} className="rodadas-carousel-caption">
+        {images[realIndex].caption}
+      </p>
+    </>
   )
 }
