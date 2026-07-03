@@ -62,7 +62,7 @@ export function RodadasGallery({ images }: RodadasGalleryProps) {
         opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current, start: 'top 80%',
-          toggleActions: 'play reverse play reverse',
+          toggleActions: 'play none none none',
         },
       })
     }, sectionRef)
