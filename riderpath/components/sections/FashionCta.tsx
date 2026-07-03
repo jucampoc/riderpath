@@ -97,8 +97,8 @@ export function FashionCta() {
           rel="noopener noreferrer"
           style={{
             display:       'inline-block',
-            background:    'var(--rp-amber)',
-            color:         'var(--rp-asphalt-900)',
+            background:    '#000000',
+            color:         '#ffffff',
             fontFamily:    'var(--font-display)',
             fontWeight:    'var(--fw-bold)',
             fontSize:      'var(--fs-h4)',
@@ -106,7 +106,7 @@ export function FashionCta() {
             textTransform: 'uppercase',
             padding:       'var(--space-4) var(--space-8)',
             borderRadius:  'var(--radius-pill)',
-            boxShadow:     '0 4px 20px rgba(232,163,59,0.40)',
+            boxShadow:     '0 4px 14px rgba(0,0,0,0.4)',
           }}
         >
           Contactar por WhatsApp
