@@ -213,6 +213,6 @@ Actualmente el sitio no requiere variables de entorno para funcionar. Las integr
 
 <div align="center">
 
-© 2026 Riderpath® · Biitzu S.A.S. de C.V. · Hecho en México 🇲🇽
+© 2026 Riderpath® · Biitzu S.A.S. de C.V. 
 
 </div>
