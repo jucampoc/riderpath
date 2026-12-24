@@ -60,6 +60,7 @@ export function HeroAnimated() {
   return (
     <section
       ref={sectionRef}
+      className="rp-dark"
       style={{
         position:   'relative',
         overflow:   'hidden',

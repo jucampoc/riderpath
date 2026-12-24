@@ -79,6 +79,7 @@ export default function RodadaCard({
 
   return (
     <article
+      className="rp-card-lift rp-card-raised"
       style={{
         position:      'relative',
         display:       'flex',
@@ -87,17 +88,14 @@ export default function RodadaCard({
         border:        '1px solid var(--border-subtle)',
         borderRadius:  'var(--radius-lg)',
         overflow:      'hidden',
-        boxShadow:     'var(--shadow-md), var(--edge-light)',
       }}
       onMouseEnter={(e) => gsap.to(e.currentTarget, {
         scale:     1.02,
-        boxShadow: '0 18px 44px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.06)',
         duration:  0.3,
         ease:      'power2.out',
       })}
       onMouseLeave={(e) => gsap.to(e.currentTarget, {
         scale:     1,
-        boxShadow: '0 6px 18px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.06)',
         duration:  0.3,
         ease:      'power2.out',
       })}

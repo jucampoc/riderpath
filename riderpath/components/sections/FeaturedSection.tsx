@@ -80,7 +80,7 @@ export function FeaturedSection() {
     <section
       ref={sectionRef}
       style={{
-        background: 'var(--rp-asphalt-850)',
+        background: 'var(--surface-inset)',
         padding:    'var(--space-10) var(--gutter)',
       }}
     >
@@ -107,7 +107,7 @@ export function FeaturedSection() {
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize:   'var(--fs-h2)',
-                color:      'var(--text-on-dark-strong)',
+                color:      'var(--text-strong)',
                 margin:     0,
               }}
             >
@@ -120,13 +120,13 @@ export function FeaturedSection() {
             style={{
               display:      'inline-flex',
               alignItems:   'center',
-              color:        'var(--text-on-dark-muted)',
+              color:        'var(--text-muted)',
               fontFamily:   'var(--font-sans)',
               fontWeight:   600,
               fontSize:     'var(--fs-sm)',
               padding:      'var(--space-3) var(--space-5)',
               borderRadius: 'var(--radius-sm)',
-              border:       '1px solid var(--border-on-dark-default)',
+              border:       '1px solid var(--border-default)',
             }}
           >
             Ver todas →

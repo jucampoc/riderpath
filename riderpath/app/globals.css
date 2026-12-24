@@ -66,16 +66,29 @@
   --rp-amber:         #E8A33B;
   --rp-amber-deep:    #B97A1E;
 
-  /* ---- Semánticos ---- */
-  --rp-success:       #46B26C;
-  --rp-warning:       #E8A33B;
-  --rp-danger:        #E5484D;
-  --rp-info:          #4F93C4;
+  /* ---- Texto y bordes para superficies SIEMPRE oscuras ----
+     Footer, HeroAnimated y controles sobre fotografías. No cambian
+     con el tema: no redefinir en los bloques de abajo. */
+  --text-on-dark-strong:   var(--rp-ink-100);        /* #F6F5F2 */
+  --text-on-dark-body:     var(--rp-ink-300);        /* #C3C1BC */
+  --text-on-dark-muted:    var(--rp-ink-500);        /* #908E8B */
+  --text-on-dark-faint:    var(--rp-ink-700);        /* #65646A */
+  --border-on-dark-subtle: rgba(255,255,255,0.08);   /* = dark-mode --border-subtle  */
+  --border-on-dark-default: rgba(255,255,255,0.14);  /* = dark-mode --border-default */
+}
 
-  /* ============================================================
-     Aliases semánticos — usar estos en componentes.
-     Tema oscuro como default.
-     ============================================================ */
+/* ============================================================
+   Aliases semánticos — usar estos en componentes.
+
+   El tema vive en <html data-theme="dark | light">, que fija el
+   script de lib/theme.ts antes del primer paint. Oscuro es el
+   default. Para fijar el tema de UNA sección (p. ej. un hero que
+   siempre es oscuro) usar .rp-dark / .rp-light en su contenedor:
+   todos los tokens de abajo se resuelven de nuevo ahí dentro.
+   ============================================================ */
+:root,
+.rp-dark {
+  color-scheme: dark;
 
   /* Superficies */
   --surface-base:     var(--rp-asphalt-900);
@@ -92,18 +105,6 @@
   --text-faint:       var(--rp-ink-700);
   --text-on-red:      var(--rp-white);
   --text-on-light:    var(--rp-asphalt-900);
-
-  /* Fixed "light text/borders on a guaranteed-dark surface" — used by the
-     Footer, HeroAnimated, FeaturedSection, and any section whose background
-     is a raw palette token (--rp-asphalt-*) that never adapts to color
-     scheme. Do NOT add these inside the @media (prefers-color-scheme: light)
-     block. */
-  --text-on-dark-strong:   var(--rp-ink-100);        /* #F6F5F2 */
-  --text-on-dark-body:     var(--rp-ink-300);        /* #C3C1BC */
-  --text-on-dark-muted:    var(--rp-ink-500);        /* #908E8B */
-  --text-on-dark-faint:    var(--rp-ink-700);        /* #65646A */
-  --border-on-dark-subtle: rgba(255,255,255,0.08);   /* = dark-mode --border-subtle  */
-  --border-on-dark-default: rgba(255,255,255,0.14);  /* = dark-mode --border-default */
 
   /* Marca / interactivos */
   --brand:            var(--rp-red);
@@ -125,6 +126,24 @@
   /* Overlay */
   --overlay-scrim:    rgba(8,8,9,0.72);
   --surface-glass:    rgba(14,14,16,0.72);
+
+  /* ---- Semánticos ---- */
+  --rp-success:       #46B26C;
+  --rp-warning:       #E8A33B;
+  --rp-danger:        #E5484D;
+  --rp-info:          #4F93C4;
+
+  /* Sombras */
+  --shadow-sm:   0 1px 2px rgba(0,0,0,0.35);
+  --shadow-md:   0 6px 18px rgba(0,0,0,0.40);
+  --shadow-lg:   0 18px 44px rgba(0,0,0,0.50);
+  --shadow-xl:   0 32px 80px rgba(0,0,0,0.58);
+  --glow-red:    0 8px 28px rgba(208,33,39,0.42);
+  --glow-red-sm: 0 4px 14px rgba(208,33,39,0.38);
+  --edge-light:  inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+:root {
   --header-blur:      14px;
 
   /* ============================================================
@@ -204,15 +223,6 @@
   --border-w:        1px;
   --border-w-strong: 2px;
 
-  /* Sombras */
-  --shadow-sm:   0 1px 2px rgba(0,0,0,0.35);
-  --shadow-md:   0 6px 18px rgba(0,0,0,0.40);
-  --shadow-lg:   0 18px 44px rgba(0,0,0,0.50);
-  --shadow-xl:   0 32px 80px rgba(0,0,0,0.58);
-  --glow-red:    0 8px 28px rgba(208,33,39,0.42);
-  --glow-red-sm: 0 4px 14px rgba(208,33,39,0.38);
-  --edge-light:  inset 0 1px 0 rgba(255,255,255,0.06);
-
   /* Movimiento */
   --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -238,55 +248,59 @@
 }
 
 /* ============================================================
-   Light mode — system preference. Tokens not listed here
-   (--brand, --brand-hover, --brand-press, --brand-contrast,
-   --accent, --text-on-red) are intentionally identical in
-   both modes and are NOT overridden.
+   Modo claro. Los tokens que no aparecen aquí (--brand,
+   --brand-hover, --brand-press, --brand-contrast, --accent,
+   --text-on-red) son idénticos en ambos modos a propósito.
    ============================================================ */
-@media (prefers-color-scheme: light) {
-  :root {
-    /* surfaces */
-    --surface-base:     var(--rp-paper);         /* #F4F2ED */
-    --surface-raised:   var(--rp-paper-raised);  /* #FBFAF7 */
-    --surface-card:     var(--rp-white);         /* #FFFFFF */
-    --surface-hover:    var(--rp-paper-dim);     /* #E7E3DA */
-    --surface-inset:    var(--rp-paper-raised);  /* #FBFAF7 */
-    --surface-inverse:  var(--rp-asphalt-900);   /* #0E0E10 — footer stays dark */
+:root[data-theme="light"],
+.rp-light {
+  color-scheme: light;
 
-    /* text */
-    --text-strong:      var(--rp-asphalt-900);
-    --text-body:        #36353A;
-    --text-muted:       #5C5A60;
-    --text-faint:       #6F6D70;
-    --text-on-light:    var(--rp-asphalt-900);
-    --brand-text:       var(--rp-red-deep);      /* #9E1B26, 6.5:1 AA links */
+  /* surfaces */
+  --surface-base:     var(--rp-paper);         /* #F4F2ED */
+  --surface-raised:   var(--rp-paper-raised);  /* #FBFAF7 */
+  --surface-card:     var(--rp-white);         /* #FFFFFF */
+  --surface-hover:    var(--rp-paper-dim);     /* #E7E3DA */
+  --surface-inset:    var(--rp-paper-raised);  /* #FBFAF7 */
+  --surface-inverse:  var(--rp-asphalt-900);   /* #0E0E10 */
 
-    /* lines */
-    --border-subtle:    rgba(14,14,16,0.10);
-    --border-default:   rgba(14,14,16,0.16);
-    --border-strong:    rgba(14,14,16,0.24);
+  /* text */
+  --text-strong:      var(--rp-asphalt-900);
+  --text-body:        #36353A;
+  --text-muted:       #5C5A60;
+  --text-faint:       #6F6D70;
+  --text-on-light:    var(--rp-asphalt-900);
+  --brand-text:       var(--rp-red-deep);      /* #9E1B26, 6.5:1 AA links */
 
-    /* semantic states (re-darkened for AA on light surfaces) */
-    --rp-success:       #1E874B;
-    --rp-warning:       var(--rp-amber-deep);   /* #B97A1E */
-    --rp-danger:        #C42A30;
-    --rp-info:          #2F76AB;
+  /* lines */
+  --border-subtle:    rgba(14,14,16,0.10);
+  --border-default:   rgba(14,14,16,0.16);
+  --border-strong:    rgba(14,14,16,0.24);
 
-    /* elevation, glow, focus */
-    /* NOTE: --shadow-sm, --shadow-lg, --shadow-xl, --glow-red are estimated —
-       same blur/spread shape as dark mode, opacity recalibrated for warm light
-       backgrounds. Needs visual confirmation against Claude Design. */
-    --shadow-sm:        0 1px 2px rgba(28,22,18,0.06);
-    --shadow-md:        0 4px 16px rgba(28,22,18,0.10);
-    --shadow-lg:        0 14px 36px rgba(28,22,18,0.14);
-    --shadow-xl:        0 28px 64px rgba(28,22,18,0.18);
-    --edge-light:       inset 0 1px 0 rgba(14,14,16,0.03);
-    --glow-red:         0 8px 28px rgba(208,33,39,0.28);
-    --glow-red-sm:      0 4px 12px rgba(208,33,39,0.24);
-    --focus-ring:       rgba(208,33,39,0.40);
-    --overlay-scrim:    rgba(22,20,18,0.50);
-    --surface-glass:    rgba(251,250,247,0.80);
-  }
+  /* semantic states (re-darkened for AA on light surfaces) */
+  --rp-success:       #1E874B;
+  --rp-warning:       var(--rp-amber-deep);   /* #B97A1E */
+  --rp-danger:        #C42A30;
+  --rp-info:          #2F76AB;
+
+  /* elevation, glow, focus */
+  --shadow-sm:        0 1px 2px rgba(28,22,18,0.06);
+  --shadow-md:        0 4px 16px rgba(28,22,18,0.10);
+  --shadow-lg:        0 14px 36px rgba(28,22,18,0.14);
+  --shadow-xl:        0 28px 64px rgba(28,22,18,0.18);
+  --edge-light:       inset 0 1px 0 rgba(14,14,16,0.03);
+  --glow-red:         0 8px 28px rgba(208,33,39,0.28);
+  --glow-red-sm:      0 4px 12px rgba(208,33,39,0.24);
+  --focus-ring:       rgba(208,33,39,0.40);
+  --overlay-scrim:    rgba(22,20,18,0.50);
+  --surface-glass:    rgba(251,250,247,0.88);
+}
+
+/* El color heredado ya viene calculado desde <body>: hay que
+   volver a declararlo al cambiar de contexto. */
+.rp-dark,
+.rp-light {
+  color: var(--text-body);
 }
 
 /* ============================================================
@@ -562,8 +576,113 @@ strong {
   }
 }
 
+/* Tarjetas que se elevan al pasar el cursor. La sombra va en CSS
+   (no en GSAP) para que siga al tema activo. */
+.rp-card-lift {
+  transition: box-shadow var(--dur-slow) var(--ease-out);
+}
+.rp-card-raised {
+  box-shadow: var(--shadow-md), var(--edge-light);
+}
+.rp-card-lift:hover {
+  box-shadow: var(--shadow-lg), var(--edge-light);
+}
 
+/* ============================================================
+   ThemeToggle — interruptor claro / oscuro.
+   --p es el progreso de cada pieza: 0 = luna, 1 = sol. En reposo
+   lo define el tema (así no hay salto antes de hidratar); durante
+   el cambio GSAP lo anima inline y luego lo retira.
+   ============================================================ */
+.rp-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rp-theme-toggle:focus-visible {
+  border-radius: var(--radius-pill);
+}
 
+.rp-theme-toggle [data-part] { --p: 0; }
+:root[data-theme="light"] .rp-theme-toggle [data-part] { --p: 1; }
 
+.rp-theme-toggle-track {
+  position: relative;
+  width: 60px;
+  height: 32px;
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.rp-theme-toggle:hover .rp-theme-toggle-track {
+  border-color: var(--text-muted);
+}
 
+/* Línea discontinua de carretera: avanza mientras la rueda gira */
+.rp-theme-toggle-road {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, var(--text-faint) 0 6px, transparent 6px 12px);
+  background-position-x: calc(var(--p) * -36px);
+}
 
+.rp-theme-toggle-wheel {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-hover);
+  color: var(--text-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(calc(var(--p) * 28px)) rotate(calc(var(--p) * 360deg));
+}
+:root[data-theme="light"] .rp-theme-toggle-wheel {
+  background: var(--accent);
+}
+
+.rp-theme-toggle-core {
+  transform-origin: 12px 12px;
+  transform: scale(calc(1.7 - 0.7 * var(--p)));
+}
+.rp-theme-toggle-cut {
+  transform: translate(calc(var(--p) * 12px), calc(var(--p) * -12px));
+}
+.rp-theme-toggle-ray {
+  transform-origin: 12px 12px;
+  transform: scale(calc(0.5 + 0.5 * var(--p)));
+  opacity: var(--p);
+}
+
+/* Revelado del tema: el nuevo se abre en círculo desde el botón.
+   La animación CSS solo mantiene viva la View Transition (está en
+   pausa); GSAP mueve --rp-reveal y la cierra al terminar. */
+@keyframes rp-theme-hold {
+  to { opacity: 1; }
+}
+:root[data-theme-switching]::view-transition {
+  pointer-events: none;
+}
+:root[data-theme-switching]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: rp-theme-hold 1s paused both;
+  mix-blend-mode: normal;
+  clip-path: circle(var(--rp-reveal, 0px) at var(--rp-reveal-x, 50%) var(--rp-reveal-y, 0px));
+}

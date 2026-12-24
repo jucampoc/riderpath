@@ -57,6 +57,7 @@ export function JerseyCard({ name, frontImage, backImage, gender, imagePosition 
 
   return (
     <article
+      className="rp-card-lift"
       style={{
         background:    'var(--surface-card)',
         border:        '1px solid var(--border-subtle)',
@@ -68,14 +69,12 @@ export function JerseyCard({ name, frontImage, backImage, gender, imagePosition 
       onMouseEnter={(e) => gsap.to(e.currentTarget, {
         scale:     1.03,
         y:         -4,
-        boxShadow: '0 18px 44px rgba(0,0,0,0.50)',
         duration:  0.3,
         ease:      'power2.out',
       })}
       onMouseLeave={(e) => gsap.to(e.currentTarget, {
         scale:     1,
         y:         0,
-        boxShadow: '0 6px 18px rgba(0,0,0,0.40)',
         duration:  0.3,
         ease:      'power2.out',
       })}
@@ -150,7 +149,7 @@ export function JerseyCard({ name, frontImage, backImage, gender, imagePosition 
                   border:        'none',
                   cursor:        'pointer',
                   background:    active ? 'var(--rp-red)' : 'transparent',
-                  color:         active ? '#fff' : 'var(--text-muted)',
+                  color:         active ? 'var(--text-on-red)' : 'var(--text-on-dark-strong)',
                   transition:    'background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out)',
                 }}
               >

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const navLinks = [
   { href: '/what-is', label: 'Qué es' },
@@ -99,10 +100,14 @@ export default function Navbar() {
         })}
       </nav>
 
+      <div className="flex items-center" style={{ marginLeft: 'auto' }}>
+        <ThemeToggle />
+      </div>
+
       {/* Desktop right side */}
       <div
         className="hidden md:flex items-center"
-        style={{ marginLeft: 'auto', gap: '14px' }}
+        style={{ marginLeft: 'var(--space-5)', gap: '14px' }}
       >
         <button
           title="Próximamente"
@@ -159,7 +164,7 @@ export default function Navbar() {
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen(prev => !prev)}
         style={{
-          marginLeft: 'auto',
+          marginLeft: 'var(--space-3)',
           width: 40,
           height: 40,
           background: 'transparent',

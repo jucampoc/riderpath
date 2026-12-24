@@ -66,7 +66,7 @@ export function HowItWorksSection() {
     <section
       ref={sectionRef}
       style={{
-        background: 'var(--rp-asphalt-900)',
+        background: 'var(--surface-base)',
         padding:    'var(--space-10) var(--gutter)',
       }}
     >
