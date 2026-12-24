@@ -13,7 +13,6 @@ const JERSEYS: JerseyCardProps[] = [
     frontImage:       '/images/moda/camiseta_2_frente_hombre.png',
     backImage:        '/images/moda/camiseta_2_espalda_hombre.png',
     backImageFit:     'contain',
-    backImageBg:      'var(--rp-asphalt-800)',
     backImagePosition: 'center',
   },
   {
@@ -23,7 +22,6 @@ const JERSEYS: JerseyCardProps[] = [
     backImage:     '/images/moda/camiseta_2_espalda_mujer.png',
     imagePosition: 'center 30%',
     imageFit:      'contain',
-    imageBg:       'var(--rp-asphalt-800)',
   },
   {
     name:        'Jersey Edición Magenta',

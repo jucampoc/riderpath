@@ -12,16 +12,14 @@ export interface JerseyCardProps {
   gender:            'hombre' | 'mujer'
   imagePosition?:    string
   imageFit?:         'cover' | 'contain'
-  imageBg?:          string
   backImagePosition?: string
   backImageFit?:     'cover' | 'contain'
-  backImageBg?:      string
   priority?:         boolean
 }
 
 type Side = 'front' | 'back'
 
-export function JerseyCard({ name, frontImage, backImage, gender, imagePosition = 'center', imageFit = 'cover', imageBg, backImagePosition, backImageFit, backImageBg, priority = false }: JerseyCardProps) {
+export function JerseyCard({ name, frontImage, backImage, gender, imagePosition = 'center', imageFit = 'cover', backImagePosition, backImageFit, priority = false }: JerseyCardProps) {
   const [side, setSide]           = useState<Side>('front')
   const [animating, setAnimating] = useState(false)
   const frontRef                  = useRef<HTMLDivElement>(null)
@@ -84,7 +82,7 @@ export function JerseyCard({ name, frontImage, backImage, gender, imagePosition 
         style={{
           position:    'relative',
           aspectRatio: '3/4',
-          background:  imageBg ?? 'var(--surface-raised)',
+          background:  'var(--surface-raised)',
           overflow:    'hidden',
         }}
       >
@@ -101,7 +99,7 @@ export function JerseyCard({ name, frontImage, backImage, gender, imagePosition 
         </div>
 
         {/* Back image layer — always mounted, GSAP controls opacity */}
-        <div ref={backRef} style={{ position: 'absolute', inset: 0, background: backImageBg }}>
+        <div ref={backRef} style={{ position: 'absolute', inset: 0 }}>
           <Image
             src={backImage}
             alt={`${name} - Espalda`}
